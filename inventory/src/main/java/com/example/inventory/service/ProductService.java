@@ -2,6 +2,7 @@ package com.example.inventory.service;
 import com.example.inventory.dto.ProductRequest;
 import com.example.inventory.dto.ProductResponse;
 import com.example.inventory.dto.ProductUpdateRequest;
+import com.example.inventory.dto.StockValueResponse;
 import com.example.inventory.entity.Category;
 import com.example.inventory.entity.Product;
 import com.example.inventory.exception.DuplicateResourceException;
@@ -14,6 +15,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
+import java.math.BigDecimal;
 import java.util.List;
 
 @Service
@@ -110,5 +112,10 @@ public class ProductService {
                 isLowStock
         );
     }
+    public StockValueResponse getTotalStockValue() {
+        BigDecimal totalValue = productRepository.calculateTotalStockValue();
+        return new StockValueResponse(totalValue);
+    }
+
 }
 
